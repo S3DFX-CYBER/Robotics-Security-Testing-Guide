@@ -107,7 +107,9 @@ jobs:
           HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
           HEAD_BRANCH: ${{ github.event.workflow_run.head_branch }}
           HEAD_REPO: ${{ github.event.workflow_run.head_repository.full_name }}
-          EVENT_PR: ${{ github.event.workflow_run.pull_requests[0].number }}
+          # TEST SCAFFOLD: blanked on purpose so the API resolution path runs even
+          # for a same-repo PR. Reverted in the next commit.
+          EVENT_PR: ""
         run: |
           set -euo pipefail
           number="${EVENT_PR:-}"
